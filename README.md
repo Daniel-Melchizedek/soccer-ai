@@ -6,6 +6,24 @@ A multilingual football listening experience built with .NET 10, Microsoft Found
 
 Live matches use fictional generated leagues, clubs and players. The separate Football history page uses real CC0 international results. Historical data never feeds the simulation, recaps or companion.
 
+## Agent-a-thon Hackathon Submission
+
+**Voice of the Game** is an accessible, real-time football listening experience built around a deterministic match simulation and Microsoft Foundry agents. It makes live match action understandable through multilingual audio commentary, spatial cues, customizable captions and a grounded conversational companion.
+
+The project demonstrates an end-to-end agentic application on Azure:
+
+- **Autonomous match experience:** a seeded football simulator produces events and state at 10 Hz, while deterministic scheduling turns them into timely English, Spanish and Tamil commentary.
+- **Grounded Foundry agents:** language-specific match-companion agents answer from six read-only MCP tools for score, time, ball state, possession, events, statistics, recaps and player lookup.
+- **Real-time voice and text:** Azure Speech, Azure Voice Live, SignalR and browser AudioWorklet deliver synchronized speech, captions and per-listener companion responses.
+- **Evaluated agent operations:** Azure infrastructure, agent tracing, quality evaluations and managed red-team submissions are defined as repeatable code.
+- **Inclusive product design:** audio description, commentary and calm channels, spatial and haptic cues, customizable captions and accessible pitch and insight views support repeated use across listeners and devices.
+
+Use the [demo walkthrough](Demo.md) for the presentation flow and the [architecture](ARCHITECTURE.md) for implementation detail.
+
+**Demo video:** [YouTube](https://youtu.be/SWlWU0XK1p4)
+
+**Live demo:** [Voice of the Game](https://ca-vog-dev-gateway.delightfulground-76ebb125.swedencentral.azurecontainerapps.io/)
+
 ## Features
 
 - **Nine listening channels:** English, Spanish and Tamil, each with AudioDescription, Commentary and Calm. Azure Speech supplies audio with word-timed captions.
