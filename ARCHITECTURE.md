@@ -31,6 +31,23 @@ flowchart TD
 
 The commentary path uses phrase banks and deterministic scheduling, not an LLM. The LLM is used for companion answers. Hosted Foundry workflows, Fabric, Azure SignalR and Blazor are not part of this implementation.
 
+## Prototype And Production Boundary
+
+**Implemented prototype:** seeded match state, deterministic commentary, three locale agents, six read-only MCP tools, Voice Live, Azure Speech, browser delivery and checked-in quality/red-team evidence.
+
+**Production target:** a deployable architecture should add shared distributed match state, stateless gateway replicas, private and rate-limited MCP, independent service autoscaling, immutable agent releases, durable audit storage and formal incident operations.
+
+This separation matters because the prototype deliberately uses one in-memory gateway and best-effort archives. It proves grounding and testability, but those single-instance and persistence limits should not be described as production-scale guarantees. Agent, prompt and tool contracts should be released as one versioned change, evaluated before promotion, traced in production and rolled back from an immutable previous version.
+
+| Layer | Prototype behavior | Production control |
+|---|---|---|
+| Match state | In-memory in one gateway | Shared snapshot/cache with durable recovery and replica synchronization |
+| Companion agents | Three locale-specific Foundry agents | Versioned prompt/model registry, locale gates and staged promotion |
+| MCP | Stateless read-only HTTP tools | Private route, per-request identity, schema validation, quotas and typed failures |
+| Speech and delivery | Shared speech worker and self-hosted SignalR | Independent scaling, fallback, bounded retries and provider/region recovery |
+| Evaluation | Offline tests plus submitted quality/red-team runs | Automated pre-release matrix, canary checks and continuous trace review |
+| Operations | Deployment scripts and Application Insights connection | Runbooks, retention, least-privilege alerts, secret rotation and disaster recovery |
+
 ## Code Organization
 
 | Location | Responsibility |

@@ -2,12 +2,14 @@
 
 ## Links
 
-- [Live demo](https://ca-vog-dev-gateway.delightfulground-76ebb125.swedencentral.azurecontainerapps.io/)
 - [Demo video](https://youtu.be/SWlWU0XK1p4)
+- Live Azure deployment: unavailable because the earlier resource group was deleted
 - [Project overview](README.md)
 - [Architecture](ARCHITECTURE.md)
 
 ## Product In One Minute
+
+**Submission status:** demonstrate the project locally or from the repository, and do not claim that the deleted Azure endpoint is currently live.
 
 Voice of the Game is a multilingual football listening experience for people who want to follow a match through sound and accessible text. A deterministic simulator creates fictional matches. Scheduled commentary describes the action through nine live language/mode channels, while language-specific Microsoft Foundry companions answer questions using live match data from read-only MCP tools.
 
@@ -15,7 +17,7 @@ The match is real-time and shared: the first listener starts the seeded match, a
 
 ## Three-Minute Demo
 
-1. **Open the live app and start listening.** Select a language and mode, then choose **Start listening**. English, Spanish and Tamil each have AudioDescription, Commentary and Calm channels.
+1. **Open the app locally or after redeployment and start listening.** Select a language and mode, then choose **Start listening**. English, Spanish and Tamil each have AudioDescription, Commentary and Calm channels.
 2. **Show the pitch and personalization.** Point out synchronized pitch movement, captions, accessible event cues and independent volume controls. Change caption size or pitch appearance and explain that preferences stay on the device.
 3. **Ask the match companion.** Use a typed or spoken question such as “What is the score?”, “Where is the ball?” or “What happened recently?”. Explain that the companion receives grounded match facts rather than an unrestricted chat context.
 4. **Change languages.** Switch between English, Spanish and Tamil to show that the same match can be followed through separate listener channels.

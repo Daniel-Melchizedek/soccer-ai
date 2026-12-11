@@ -2,9 +2,11 @@
 
 A multilingual football listening experience built with .NET 10, Microsoft Foundry and Azure Speech. A deterministic simulator supplies match facts; a scheduling engine turns them into live commentary and audio description; grounded agents answer questions about the match.
 
-[Open the live app](https://ca-vog-dev-gateway.delightfulground-76ebb125.swedencentral.azurecontainerapps.io/) | [Architecture](ARCHITECTURE.md)
+[Architecture](ARCHITECTURE.md) | [3-minute demo](Demo.md) | [Agent-a-thon slide specification](AgentAThon_Judge_PowerPoint_Deck.md)
 
 Live matches use fictional generated leagues, clubs and players. The separate Football history page uses real CC0 international results. Historical data never feeds the simulation, recaps or companion.
+
+The earlier Azure resource deployment has been deleted. The checked-in implementation, replay tools, tests and evaluation artifacts are the current submission evidence; a public live URL should not be treated as available until the project is reprovisioned.
 
 ## Agent-a-thon Hackathon Submission
 
@@ -22,7 +24,21 @@ Use the [demo walkthrough](Demo.md) for the presentation flow and the [architect
 
 **Demo video:** [YouTube](https://youtu.be/SWlWU0XK1p4)
 
-**Live demo:** [Voice of the Game](https://ca-vog-dev-gateway.delightfulground-76ebb125.swedencentral.azurecontainerapps.io/)
+**Deployment status:** prototype and test evidence are available locally and in the repository. The earlier Azure deployment was deleted, and no live public endpoint is claimed.
+
+## Production Readiness
+
+The prototype demonstrates the main production pattern: deterministic match facts, separate locale agents, read-only MCP grounding, localized voice answers, agent traces and repeatable evaluation. A production deployment should add controls that are not all implemented in the single-instance prototype:
+
+- **Shared state:** move live match and listener state out of one gateway process into a distributed or durable snapshot service.
+- **Independent scaling:** scale the gateway, match processor, speech workers and agent traffic separately.
+- **Versioned promotion:** pin prompt, model, MCP schema and evaluation evidence together; promote through canary or staged rollout with automated rollback.
+- **Operational telemetry:** correlate browser turns, agent spans, MCP calls, speech synthesis and browser playback. Track success rates, P50/P95 latency, stale work, tool errors and token use.
+- **Security boundary:** use private routes and managed identity where possible, rotate MCP secrets, apply least-privilege roles and rate limits, and keep tools read-only.
+- **Resilience:** add provider fallback, typed tool errors, bounded retries, conversation deadlines and deterministic text or speech fallback when an agent is unavailable.
+- **Governance:** require quality and red-team pass gates, human locale review, trace retention controls and incident runbooks before public promotion.
+
+The production roadmap is 0-30 days for shared state and private-pilot telemetry, 30-90 days for multi-replica deployment and canary promotion, and 90-180 days for load, failover, chaos testing and durable audit and retention controls.
 
 ## Features
 
